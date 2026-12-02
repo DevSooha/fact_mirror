@@ -30,13 +30,13 @@
   .cover-title .word{display:flex;gap:.015em;white-space:nowrap;}
   .cover-title .word:first-child{justify-content:flex-start;}
   .cover-title .word:last-child{justify-content:flex-end;}
-  .cover-title .letter{position:relative;isolation:isolate;display:block;padding-inline:.02em;color:#111;}
+  .cover-title .letter{position:relative;isolation:isolate;display:block;padding-inline:.02em;color:#111;font-family:Arial,sans-serif;font-weight:700;}
   .cover-title .letter::before{position:absolute;inset:0;z-index:-1;content:"";background:var(--tone);opacity:.72;}
   .cover-title .prism-1{--tone:#f2a8ad;}
   .cover-title .prism-2{--tone:#f3c08f;}
   .cover-title .prism-3{--tone:#f0df8c;}
   .cover-title .prism-4{--tone:#b7d99f;}
-  .cover-title .prism-5{--tone:#98d3c9;font-family:"FMBlackletter","Old English Text MT",serif;font-size:1.3em;}
+  .cover-title .prism-5{--tone:#98d3c9;font-family:"FMManufacturing","FMBlackletter","Old English Text MT",serif;font-size:1.4em;font-weight:600;}
   .cover-title .prism-6{--tone:#9dc9e5;}
   .cover-title .prism-7{--tone:#afa3dd;}
   .cover-title .prism-8{--tone:#d0a2d2;}
@@ -85,6 +85,8 @@
   .back-button{margin:0 0 30px;padding:0;border:0;background:transparent;font:700 12px/1 var(--p);letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;}
   @font-face{font-family:"FMTitle";src:url("assets/fonts/BodoniModa-VariableFont_opsz,wght.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap;}
   @font-face{font-family:"FMBlackletter";src:url("assets/fonts/UnifrakturMaguntia-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap;}
+  @font-face{font-family:"FMMonoton";src:url("assets/fonts/Monoton-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap;}
+  @font-face{font-family:"FMManufacturing";src:url("assets/fonts/ManufacturingConsent-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap;}
   .reader-title{max-width:900px;margin:15px 0 8px;font-family:"FMTitle","Britannic Bold",Britannic,Arial,sans-serif;font-size:clamp(36px,6vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.02em;}
   .reader-meta{color:var(--gray);font-size:11px;}
   .reader-body{max-width:720px;margin-top:38px;font-family:"Bahnschrift",Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.9;}
