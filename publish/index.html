@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Fact Mirror — a health and beauty webzine.">
+  <title>Fact Mirror</title>
+  <style>
+  :root{--black:#111;--gray:#666;--line:#d7d7d7;--p:"Arial Narrow",Impact,sans-serif;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#fff;color:var(--black);font-family:"Bahnschrift","Arial Narrow","Aptos Narrow","Franklin Gothic Condensed",Impact,sans-serif;font-stretch:condensed;line-height:1.55;}
+  a{color:inherit;}
+  button,input,textarea{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--black);outline-offset:3px;}
+  [hidden]{display:none !important;}
+  .page-width{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  .site-header{display:flex;align-items:center;justify-content:space-between;min-height:62px;border-bottom:1px solid var(--line);}
+  .wordmark{font-family:"Niagara Solid",Impact,sans-serif;font-size:30px;font-weight:700;line-height:1;font-stretch:condensed;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;}
+  .site-nav{display:flex;gap:30px;}
+  .site-nav a{font:700 12px/1 var(--p);letter-spacing:.08em;text-decoration:none;}
+  .cover{position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:min(50svh,500px);flex-direction:column;align-items:center;justify-content:center;padding-block:24px 35px;border-bottom:1px solid var(--line);}
+  .cover-collage{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;background:#fff;}
+  .cover-collage img{width:100%;height:100%;min-width:0;object-fit:cover;filter:grayscale(1) contrast(1.15);opacity:.62;}
+  .cover-collage::after{position:absolute;inset:0;content:"";pointer-events:none;background:radial-gradient(#111 .45px,transparent .75px);background-size:4px 4px;opacity:.15;mix-blend-mode:multiply;}
+  .quiz-progress,.topic-label,.reader-meta{margin:0;font:700 12px/1.3 var(--p);letter-spacing:.1em;text-transform:uppercase;}
+  .cover-title{position:relative;z-index:1;margin:15px 0 10px;width:100%;font-family:var(--p);font-size:clamp(86px,17.2vw,210px);font-stretch:condensed;font-weight:700;letter-spacing:0;line-height:.82;}
+  .cover-title .word{display:flex;gap:.015em;white-space:nowrap;}
+  .cover-title .word:first-child{justify-content:flex-start;}
+  .cover-title .word:last-child{justify-content:flex-end;}
+  .cover-title .letter{position:relative;isolation:isolate;display:block;padding-inline:.02em;color:#111;}
+  .cover-title .letter::before{position:absolute;inset:0;z-index:-1;content:"";background:var(--tone);opacity:.72;}
+  .cover-title .prism-1{--tone:#f2a8ad;}
+  .cover-title .prism-2{--tone:#f3c08f;}
+  .cover-title .prism-3{--tone:#f0df8c;}
+  .cover-title .prism-4{--tone:#b7d99f;}
+  .cover-title .prism-5{--tone:#98d3c9;font-family:"Old English Text MT",sans-serif;font-size:1.3em;}
+  .cover-title .prism-6{--tone:#9dc9e5;}
+  .cover-title .prism-7{--tone:#afa3dd;}
+  .cover-title .prism-8{--tone:#d0a2d2;}
+  .cover-title .prism-9{--tone:#e7a4bd;}
+  .cover-title .prism-10{--tone:#f0b89d;}
+  .scroll-intro{display:flex;min-height:clamp(220px,38svh,360px);flex-direction:column;justify-content:center;align-items:flex-start;border-bottom:1px solid var(--line);transition:opacity .28s ease,transform .28s ease;}
+  .scroll-intro h2{max-width:900px;margin:0;font-size:clamp(25px,4.5vw,52px);line-height:1.2;letter-spacing:-.045em;}
+  .scroll-intro p{margin:12px 0 0;color:var(--gray);font-size:14px;}
+  .find-out-button{display:inline-flex;align-items:center;margin-top:20px;text-decoration:none;}
+  .js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s ease var(--delay,0s),transform .7s ease var(--delay,0s);}
+  .js [data-reveal].is-visible{opacity:1;transform:translateY(0);}
+  .scroll-intro.is-dismissing{opacity:0;transform:translateY(-12px);pointer-events:none;}
+  .content-section.is-appearing{animation:section-appear .34s ease both;}
+  .quiz-form.question-in{animation:question-appear .24s ease both;}
+  @keyframes section-appear{from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes question-appear{from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+  }
+  section.content-section{padding-block:67px 76px;border-bottom:1px solid var(--line);}
+  .intro-label{margin:0 0 10px;font:700 12px/1.3 var(--p);letter-spacing:.1em;}
+  .section-label{font-size:13px;}
+  .quiz-frame{max-width:740px;}
+  .quiz-progress{margin-bottom:14px;color:var(--gray);font-size:11px;}
+  .quiz-form fieldset{margin:0;padding:0;border:0;}
+  .quiz-form legend{margin-bottom:15px;font-size:clamp(19px,2.5vw,26px);font-weight:600;line-height:1.35;}
+  .answer-list{border-top:1px solid var(--black);}
+  .answer-option{display:flex;align-items:center;gap:12px;min-height:47px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;}
+  .answer-option input{width:15px;height:15px;accent-color:var(--black);}
+  .quiz-actions{display:flex;align-items:center;gap:13px;margin-top:18px;}
+  .plain-button{min-height:38px;padding:0 14px;border:1px solid var(--black);background:#fff;font:700 12px/1 var(--p);letter-spacing:.06em;}
+  .plain-button:hover{background:var(--black);color:#fff;}
+  .plain-button:disabled{border-color:#aaa;color:#888;cursor:not-allowed;}
+  .plain-button:disabled:hover{background:#fff;}
+  .quiz-result{max-width:740px;margin-top:25px;padding-top:18px;border-top:1px solid var(--black);}
+  .quiz-result p{margin:0 0 14px;font-size:15px;}
+  .topic-label{margin-top:24px;color:var(--gray);font-size:12px;}
+  .article-list{display:grid;max-width:900px;}
+  .article-link{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:14px 0;border:0;border-top:1px solid var(--line);background:#fff;text-align:left;}
+  .article-link:last-child{border-bottom:1px solid var(--line);}
+  .article-link:hover .article-link-title{text-decoration:underline;}
+  .article-link-title{font-size:17px;font-weight:600;}
+  .article-link-topic{flex:0 0 auto;color:var(--gray);font-size:11px;}
+  .reader{padding-block:35px 76px;border-bottom:1px solid var(--line);}
+  .back-button{margin:0 0 30px;padding:0;border:0;background:transparent;font:700 12px/1 var(--p);letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;}
+  .reader-title{max-width:900px;margin:15px 0 8px;font-family:"Britannic Bold",Britannic,Arial,sans-serif;font-size:clamp(36px,6vw,66px);font-weight:normal;line-height:1.04;letter-spacing:-.02em;}
+  .reader-meta{color:var(--gray);font-size:11px;}
+  .reader-body{max-width:720px;margin-top:38px;font-size:16px;line-height:1.9;}
+  .reader-body p{margin:0 0 21px;}
+  .reader-image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:30px 0;}
+  .reader-figure{min-width:0;margin:0;}
+  .reader-figure img{display:block;width:100%;max-height:480px;object-fit:contain;background:#f1f1f1;}
+  .reader-figure figcaption{margin-top:7px;color:var(--gray);font-size:11px;line-height:1.4;}
+  .reader-sources{max-width:720px;margin:28px 0;color:var(--gray);font-size:12px;}
+  .reader-sources summary{cursor:pointer;font:700 11px/1.4 var(--p);letter-spacing:.08em;}
+  .reader-sources ul{display:grid;gap:8px;margin:12px 0 0;padding-left:18px;overflow-wrap:anywhere;}
+  .article-quiz{max-width:720px;margin:50px 0 65px;padding:22px 0;border-block:1px solid var(--black);}
+  .article-quiz h2{margin:0 0 10px;font:700 18px/1.2 var(--p);}
+  .article-quiz-question{margin:0;font-size:15px;line-height:1.6;}
+  .ox-options{display:flex;gap:9px;margin:18px 0;padding:0;border:0;}
+  .ox-options label{cursor:pointer;}
+  .ox-options input{position:absolute;width:1px;height:1px;opacity:0;}
+  .ox-options span{display:grid;width:44px;height:44px;place-items:center;border:1px solid var(--black);font-weight:700;}
+  .ox-options input:checked+span,.ox-options label:hover span{background:var(--black);color:#fff;}
+  .ox-options input:focus-visible+span{outline:2px solid var(--black);outline-offset:3px;}
+  .article-quiz-answer{position:relative;display:inline-grid;min-width:132px;min-height:38px;vertical-align:middle;}
+  .article-quiz-answer .plain-button{grid-area:1/1;min-width:132px;}
+  .article-quiz-result{display:none;grid-area:2/1;min-height:1.5em;margin:8px 0 0;font-size:13px;text-align:center;}
+  .article-quiz-answer.has-result .article-quiz-result{display:block;}
+  .article-quiz-answer.is-correct .plain-button{animation:quiz-box-burst .42s ease-out forwards;pointer-events:none;}
+  .article-quiz-answer.is-correct .article-quiz-result{display:block;grid-area:1/1;align-self:center;justify-self:stretch;z-index:1;margin:0;color:#16833a;font-weight:700;animation:quiz-correct-in .24s .3s ease-out both;}
+  .quiz-burst{position:absolute;left:50%;top:50%;z-index:2;width:0;height:0;pointer-events:none;}
+  .quiz-burst i{position:absolute;left:0;top:0;width:3px;height:7px;background:#111;animation:quiz-burst .65s ease-out both;}
+  .quiz-burst i:nth-child(even){width:2px;height:3px;background:#888;}
+  .quiz-burst i:nth-child(1){--x:-70px;--y:-23px;--r:-35deg;}
+  .quiz-burst i:nth-child(2){--x:-50px;--y:-36px;--r:45deg;}
+  .quiz-burst i:nth-child(3){--x:-20px;--y:-32px;--r:70deg;}
+  .quiz-burst i:nth-child(4){--x:25px;--y:-30px;--r:-45deg;}
+  .quiz-burst i:nth-child(5){--x:65px;--y:-20px;--r:35deg;}
+  .quiz-burst i:nth-child(6){--x:72px;--y:12px;--r:65deg;}
+  .quiz-burst i:nth-child(7){--x:32px;--y:32px;--r:-25deg;}
+  .quiz-burst i:nth-child(8){--x:-40px;--y:27px;--r:40deg;}
+  @keyframes quiz-burst{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0);}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));}}
+  @keyframes quiz-box-burst{0%{opacity:1;transform:scale(1);}35%{opacity:1;transform:scale(1.04);}100%{opacity:0;transform:scale(.18) rotate(8deg);}}
+  @keyframes quiz-correct-in{from{opacity:0;transform:scale(.88);}to{opacity:1;transform:scale(1);}}
+  @media(prefers-reduced-motion:reduce){.quiz-burst{display:none;}.article-quiz-answer.is-correct .plain-button{animation:none;visibility:hidden;}.article-quiz-answer.is-correct .article-quiz-result{animation:none;}}
+  .feedback{max-width:720px;margin-top:70px;padding-top:23px;border-top:1px solid var(--black);}
+  .feedback h2{margin:0 0 12px;font:700 23px/1.2 var(--p);letter-spacing:.01em;}
+  .feedback-status{min-height:20px;margin:0 0 14px;color:var(--gray);font-size:12px;}
+  .rating-form{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .rating-set{display:flex;gap:5px;margin:0;padding:0;border:0;}
+  .rating-set legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .rating-choice{cursor:pointer;}
+  .rating-choice input{position:absolute;width:1px;height:1px;opacity:0;}
+  .rating-choice span{display:block;padding:1px 2px;color:#aaa;font-size:25px;line-height:1;}
+  .rating-choice span.is-active{color:var(--black);}
+  .rating-choice:hover span,.rating-choice:has(input:focus-visible) span{color:var(--black);}
+  .form-message{min-height:19px;margin:8px 0 0;color:var(--gray);font-size:12px;}
+  .comment-heading{margin-top:38px !important;}
+  .comment-form{display:grid;gap:12px;max-width:560px;}
+  .comment-form label{display:grid;gap:5px;font:700 11px/1.2 var(--p);letter-spacing:.06em;}
+  .comment-form input,.comment-form textarea{width:100%;border:1px solid #aaa;border-radius:0;background:#fff;padding:10px;font:13px/1.5 Arial,sans-serif;}
+  .comment-form textarea{min-height:105px;resize:vertical;}
+  .comment-form .plain-button{justify-self:start;}
+  .comment-list{display:grid;gap:15px;max-width:720px;margin:25px 0 0;padding:0;list-style:none;}
+  .comment-item{padding-top:12px;border-top:1px solid var(--line);}
+  .comment-head{display:flex;justify-content:space-between;gap:15px;font-size:12px;}
+  .comment-date{color:var(--gray);font-size:10px;}
+  .delete-comment{margin-left:auto;padding:0;border:0;background:transparent;color:var(--gray);font:700 10px/1 var(--p);letter-spacing:.05em;text-decoration:underline;text-underline-offset:2px;}
+  .delete-comment:hover{color:var(--black);}
+  .comment-text{margin:7px 0 0;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .storage-note{margin-top:18px;color:var(--gray);font-size:10px;}
+  .site-footer{display:flex;justify-content:space-between;gap:20px;padding-block:18px;color:var(--gray);font:700 11px/1.2 var(--p);letter-spacing:.05em;}
+  @media (max-width:640px){.page-width{width:calc(100% - 36px);}
+  .site-header{min-height:56px;}
+  .wordmark{font-size:22px;}
+  .site-nav{gap:16px;}
+  .site-nav a{font-size:11px;}
+  .cover{min-height:40svh;padding-block:23px;}
+  .cover-title{margin-top:13px;font-size:clamp(64px,18vw,116px);line-height:.82;}
+  section.content-section{padding-block:49px 55px;}
+  .answer-option{min-height:48px;font-size:12px;}
+  .reader{padding-top:25px;}
+  .feedback{margin-top:52px;}
+  .site-footer{flex-direction:column;gap:8px;}
+  }
+  @media (prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none;}
+  .scroll-intro,.content-section{transition:none;animation:none !important;}
+  html{scroll-behavior:auto;}
+  }
+  </style>
+</head>
+<body>
+  <header class="site-header page-width" id="top">
+    <a class="wordmark" href="#top">『Fact Mirror』</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#quiz">QUIZ</a>
+      <a href="#articles">ARTICLES</a>
+    </nav>
+  </header>
+  <main>
+    <section class="cover page-width" aria-labelledby="coverTitle">
+      <div class="cover-collage" aria-hidden="true">
+        <img src="assets/scientist.jpg" alt="">
+        <img src="assets/science-fiction.jpg" alt="">
+        <img src="assets/lipstick.jpg" alt="">
+      </div>
+      <h1 class="cover-title" id="coverTitle">
+        <span class="word"><span class="letter prism-1">F</span><span class="letter prism-2">A</span><span class="letter prism-3">C</span><span class="letter prism-4">T</span></span>
+        <span class="word"><span class="letter prism-5">M</span><span class="letter prism-6">I</span><span class="letter prism-7">R</span><span class="letter prism-8">R</span><span class="letter prism-9">O</span><span class="letter prism-10">R</span></span>
+      </h1>
+    </section>
+    <section class="scroll-intro page-width" aria-labelledby="quizPromptTitle">
+      <h2 id="quizPromptTitle" data-reveal style="--delay: 0s">What facts are you intrigued to know?</h2>
+      <p data-reveal style="--delay: .15s">Answer the questions and find out.</p>
+      <a class="plain-button find-out-button" id="findOut" data-reveal style="--delay: .3s" href="#quizPanel">Find out</a>
+    </section>
+    <section class="content-section page-width" id="quiz" aria-labelledby="quizTitle" hidden>
+      <div class="quiz-frame">
+        <p class="section-label" id="quizTitle">FIND YOUR TOPIC</p>
+        <div id="quizPanel" class="quiz-form" aria-live="polite" tabindex="-1"></div>
+        <div class="quiz-actions">
+          <button class="plain-button" id="previousQuestion" type="button" hidden>BACK</button>
+          <button class="plain-button" id="nextQuestion" type="button" disabled>NEXT</button>
+        </div>
+        <div class="quiz-result" id="quizResult" hidden aria-live="polite">
+          <p id="quizResultText"></p>
+          <button class="plain-button" id="viewArticles" type="button">VIEW ARTICLES</button>
+        </div>
+      </div>
+    </section>
+    <section class="content-section page-width" id="articles" aria-labelledby="articlesTitle" hidden>
+      <h2 class="section-label" id="articlesTitle">ARTICLES</h2>
+      <p class="topic-label" id="topicLabel" hidden></p>
+      <div class="article-list" id="articleList"></div>
+    </section>
+    <section class="reader page-width" id="articleReader" hidden aria-labelledby="readerTitle">
+      <button class="back-button" id="backToArticles" type="button">← BACK TO ARTICLES</button>
+      <p class="reader-meta" id="readerCategory"></p>
+      <h1 class="reader-title" id="readerTitle"></h1>
+      <p class="reader-meta" id="readerMeta"></p>
+      <div class="reader-body" id="readerBody"></div>
+      <details class="reader-sources" id="readerSources" hidden>
+        <summary>SOURCES</summary>
+        <ul id="readerSourceList"></ul>
+      </details>
+      <section class="article-quiz" id="articleQuiz" aria-labelledby="articleQuizTitle" hidden>
+        <h2 id="articleQuizTitle">QUICK CHECK</h2>
+        <p class="article-quiz-question" id="articleQuizQuestion"></p>
+        <form id="articleQuizForm">
+          <fieldset class="ox-options" aria-label="Choose O or X">
+            <label><input type="radio" name="articleQuizAnswer" value="O"><span>O</span></label>
+            <label><input type="radio" name="articleQuizAnswer" value="X"><span>X</span></label>
+          </fieldset>
+          <div class="article-quiz-answer" id="articleQuizAnswerArea">
+            <button class="plain-button" type="submit">CHECK ANSWER</button>
+            <p class="article-quiz-result" id="articleQuizResult" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+      <section class="feedback" aria-labelledby="ratingHeading">
+        <h2 id="ratingHeading">RATE THIS ARTICLE</h2>
+        <p class="feedback-status" id="ratingStatus" aria-live="polite">No rating submitted.</p>
+        <form class="rating-form" id="ratingForm">
+          <fieldset class="rating-set" aria-label="Choose a rating from one to five stars">
+            <legend>Rating</legend>
+            <label class="rating-choice"><input type="radio" name="rating" value="1" aria-label="1 star"><span aria-hidden="true">★</span></label>
+            <label class="rating-choice"><input type="radio" name="rating" value="2" aria-label="2 stars"><span aria-hidden="true">★</span></label>
+            <label class="rating-choice"><input type="radio" name="rating" value="3" aria-label="3 stars"><span aria-hidden="true">★</span></label>
+            <label class="rating-choice"><input type="radio" name="rating" value="4" aria-label="4 stars"><span aria-hidden="true">★</span></label>
+            <label class="rating-choice"><input type="radio" name="rating" value="5" aria-label="5 stars"><span aria-hidden="true">★</span></label>
+          </fieldset>
+          <button class="plain-button" type="submit">SAVE RATING</button>
+        </form>
+        <p class="form-message" id="ratingMessage" role="status"></p>
+        <h2 class="comment-heading">COMMENTS</h2>
+        <form class="comment-form" id="commentForm">
+          <label for="commentName">NAME (OPTIONAL)
+            <input id="commentName" name="name" type="text" maxlength="40" autocomplete="nickname">
+          </label>
+          <label for="commentText">COMMENT
+            <textarea id="commentText" name="comment" maxlength="1000" required></textarea>
+          </label>
+          <button class="plain-button" type="submit">POST COMMENT</button>
+        </form>
+        <p class="form-message" id="commentMessage" role="status"></p>
+        <ul class="comment-list" id="commentList" aria-live="polite"></ul>
+        <p class="storage-note">Ratings and comments are saved in this browser.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer page-width">
+    <span>FACT MIRROR</span>
+    <span>HEALTH &amp; BEAUTY MAGAZINE</span>
+  </footer>
+  <script src="assets/articles.js"></script>
+  <script>
+  "use strict";const topicNames={cosmetics:"Cosmetics",diet:"Diet, Food & Supplements",remedies:"Home Remedies",homeDevices:"Home Devices"};const topicAuthors={cosmetics:"DAHYUN AHN",remedies:"YOONSEO LEE",diet:"SEOL-AH LEE",homeDevices:"SEOYEON PARK"};const questions=[{title:"Which topic would you like to explore?",options:[["cosmetics","Cosmetics and claims about skin care"],["diet","Diet foods, supplements, and de-puffing products"],["remedies","Diet regimens and fasting-based plans"],["homeDevices","Devices made for beauty care at home"]]},{title:"Which claim would you like to check?",options:[["cosmetics","Can cosmetics treat acne or regenerate skin?"],["diet","Can a supplement ingredient prove a de-puffing claim?"],["remedies","Is a strict, trending diet regimen safe and effective?"],["homeDevices","Do home beauty devices deliver their advertised results?"]]},{title:"Which question makes you most curious?",options:[["cosmetics","Does PDRN work the same way in every cosmetic?"],["diet","Can cactus supplements reduce facial puffiness in people?"],["remedies","Is the Switch-On Diet proven safe and effective?"],["homeDevices","Does using a home device more often improve results?"]]}];const answers=[null,null,null];let questionIndex=0;let recommendedTopics=[];let currentArticleId=null;let currentQuizAnswer=null;const articles=new Map();const quizPanel=document.getElementById("quizPanel");const quizSection=document.getElementById("quiz");const articlesSection=document.getElementById("articles");const nextQuestion=document.getElementById("nextQuestion");const previousQuestion=document.getElementById("previousQuestion");const quizResult=document.getElementById("quizResult");const topicLabel=document.getElementById("topicLabel");const articleList=document.getElementById("articleList");const articleReader=document.getElementById("articleReader");const introSection=document.querySelector(".scroll-intro");let introDismissTimer=0;function revealSection(section,scrollTarget){function showSection(){section.hidden=false;section.classList.remove("is-appearing");void section.offsetWidth;section.classList.add("is-appearing");const target=scrollTarget||section;target.scrollIntoView({behavior:"smooth",block:"start"});if(target===quizPanel)quizPanel.focus({preventScroll:true});}if(introSection.hidden){showSection();return;}introSection.classList.add("is-dismissing");window.clearTimeout(introDismissTimer);const delay=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:280;introDismissTimer=window.setTimeout(function(){introSection.hidden=true;showSection();},delay);}document.getElementById("findOut").addEventListener("click",function(event){event.preventDefault();revealSection(quizSection,quizPanel);});document.querySelector('.site-nav a[href="#quiz"]').addEventListener("click",function(event){event.preventDefault();revealSection(quizSection,quizPanel);});document.querySelector('.site-nav a[href="#articles"]').addEventListener("click",function(event){event.preventDefault();revealSection(articlesSection,articlesSection);});document.querySelector(".wordmark").addEventListener("click",function(){window.clearTimeout(introDismissTimer);introSection.hidden=false;introSection.classList.remove("is-dismissing");introSection.querySelectorAll("[data-reveal]").forEach(function(item){item.classList.add("is-visible");});quizSection.hidden=true;articlesSection.hidden=true;articleReader.hidden=true;quizSection.classList.remove("is-appearing");articlesSection.classList.remove("is-appearing");currentArticleId=null;questionIndex=0;recommendedTopics=[];answers.fill(null);quizResult.hidden=true;nextQuestion.hidden=false;topicLabel.hidden=true;topicLabel.textContent="";renderQuestion();updateArticleList();});function renderQuestion(){const current=questions[questionIndex];quizPanel.classList.remove("question-in");void quizPanel.offsetWidth;quizPanel.classList.add("question-in");quizPanel.replaceChildren();const progress=document.createElement("p");progress.className="quiz-progress";progress.textContent="QUESTION "+String(questionIndex+1).padStart(2,"0")+" OF 03";quizPanel.appendChild(progress);const fieldset=document.createElement("fieldset");const legend=document.createElement("legend");legend.textContent=current.title;fieldset.appendChild(legend);const list=document.createElement("div");list.className="answer-list";current.options.forEach(function(option,index){const label=document.createElement("label");label.className="answer-option";const radio=document.createElement("input");radio.type="radio";radio.name="quiz-question-"+questionIndex;radio.value=option[0];radio.checked=answers[questionIndex]===option[0];const text=document.createElement("span");text.textContent=option[1];label.appendChild(radio);label.appendChild(text);radio.addEventListener("change",function(){answers[questionIndex]=option[0];nextQuestion.disabled=false;});list.appendChild(label);});fieldset.appendChild(list);quizPanel.appendChild(fieldset);previousQuestion.hidden=questionIndex===0;nextQuestion.disabled=!answers[questionIndex];nextQuestion.textContent=questionIndex===questions.length-1?"SHOW TOPIC":"NEXT";}function finishQuiz(){const totals={cosmetics:0,diet:0,remedies:0,homeDevices:0};answers.forEach(function(answer){if(answer)totals[answer]+=1;});const highScore=Math.max(...Object.values(totals));recommendedTopics=Object.keys(totals).filter(function(topic){return totals[topic]===highScore;});document.getElementById("quizResultText").textContent=(recommendedTopics.length>1?"Recommended topics: ":"Recommended topic: ")+recommendedTopics.map(function(topic){return topicNames[topic];}).join(", ")+".";quizResult.hidden=false;nextQuestion.hidden=true;previousQuestion.hidden=true;updateArticleList();}nextQuestion.addEventListener("click",function(){if(!answers[questionIndex])return;if(questionIndex<questions.length-1){questionIndex+=1;renderQuestion();}else{finishQuiz();}});previousQuestion.addEventListener("click",function(){if(questionIndex>0){questionIndex-=1;renderQuestion();}});document.getElementById("viewArticles").addEventListener("click",function(){topicLabel.hidden=!recommendedTopics.length;topicLabel.textContent=recommendedTopics.length?"RECOMMENDED TOPICS: "+recommendedTopics.map(function(topic){return topicNames[topic];}).join(" · "):"";updateArticleList();revealSection(articlesSection,articlesSection);});function updateArticleList(){articleList.replaceChildren();articles.forEach(function(article){if(recommendedTopics.length&&article.topic&&!recommendedTopics.includes(article.topic))return;const button=document.createElement("button");button.type="button";button.className="article-link";const title=document.createElement("span");title.className="article-link-title";title.textContent=article.title;const topic=document.createElement("span");topic.className="article-link-topic";topic.textContent=topicNames[article.topic]||article.category||"";button.appendChild(title);button.appendChild(topic);button.addEventListener("click",function(){openArticle(article.id);});articleList.appendChild(button);});}function feedbackKey(id){return"fact-mirror-feedback-"+encodeURIComponent(id);}function getFeedback(id){try{const raw=localStorage.getItem(feedbackKey(id));const saved=raw?JSON.parse(raw):{};return{rating:Number(saved.rating)||0,comments:Array.isArray(saved.comments)?saved.comments:[]};}catch(error){return{rating:0,comments:[]};}}function saveFeedback(id,data){try{localStorage.setItem(feedbackKey(id),JSON.stringify(data));return true;}catch(error){return false;}}function renderFeedback(){if(!currentArticleId)return;const saved=getFeedback(currentArticleId);document.querySelectorAll('input[name="rating"]').forEach(function(input){input.checked=Number(input.value)===saved.rating;});updateRatingStars(saved.rating);document.getElementById("ratingStatus").textContent=saved.rating?"Your saved rating: "+saved.rating+" / 5":"No rating submitted.";const list=document.getElementById("commentList");list.replaceChildren();saved.comments.forEach(function(comment,index){const item=document.createElement("li");item.className="comment-item";const head=document.createElement("div");head.className="comment-head";const name=document.createElement("strong");name.textContent=comment.name||"Reader";const date=document.createElement("time");date.className="comment-date";date.dateTime=comment.date||"";date.textContent=comment.date?new Date(comment.date).toLocaleDateString("en"):"";const remove=document.createElement("button");remove.type="button";remove.className="delete-comment";remove.textContent="DELETE";remove.setAttribute("aria-label","Delete comment by "+(comment.name||"Reader"));remove.addEventListener("click",function(){if(!window.confirm("Delete this comment?"))return;const latest=getFeedback(currentArticleId);latest.comments.splice(index,1);const message=document.getElementById("commentMessage");message.textContent=saveFeedback(currentArticleId,latest)?"Comment deleted.":"This browser could not delete the comment.";if(message.textContent==="Comment deleted.")renderFeedback();});const text=document.createElement("p");text.className="comment-text";text.textContent=comment.text||"";head.appendChild(name);head.appendChild(date);head.appendChild(remove);item.appendChild(head);item.appendChild(text);list.appendChild(item);});}function updateRatingStars(score){document.querySelectorAll(".rating-choice span").forEach(function(star,index){star.classList.toggle("is-active",index<score);});}document.querySelectorAll('input[name="rating"]').forEach(function(input){input.addEventListener("change",function(){updateRatingStars(Number(input.value));});});function openArticle(id,updateUrl){const article=articles.get(id);if(!article)return false;currentArticleId=id;document.getElementById("readerCategory").textContent=topicNames[article.topic]||article.category||"";document.getElementById("readerTitle").textContent=article.title;document.getElementById("readerMeta").textContent="BY "+(topicAuthors[article.topic]||"EDITOR")+(article.date?" · "+article.date:"");const body=document.getElementById("readerBody");body.replaceChildren();const paragraphs=Array.isArray(article.body)?article.body:[article.body];function appendImages(after){const group=article.images.filter(image=>image.after===after);if(!group.length)return;const grid=document.createElement("div");grid.className="reader-image-grid";group.forEach(function(image){const figure=document.createElement("figure");figure.className="reader-figure";const img=document.createElement("img");img.src=image.src;img.alt=image.alt;img.loading="lazy";figure.appendChild(img);if(image.caption){const caption=document.createElement("figcaption");caption.textContent=image.caption;figure.appendChild(caption);}grid.appendChild(figure);});body.appendChild(grid);}appendImages(0);paragraphs.forEach(function(paragraph,index){const p=document.createElement("p");p.textContent=paragraph;body.appendChild(p);appendImages(index+1);});const sourceList=document.getElementById("readerSourceList");sourceList.replaceChildren();article.sources.forEach(function(source){const item=document.createElement("li");item.textContent=source;sourceList.appendChild(item);});document.getElementById("readerSources").hidden=!article.sources.length;document.getElementById("articleQuiz").hidden=!article.quiz;document.getElementById("articleQuizQuestion").textContent=article.quiz?article.quiz.question:"";currentQuizAnswer=article.quiz?article.quiz.answer:null;document.getElementById("articleQuizForm").reset();const quizSlot=document.getElementById("articleQuizAnswerArea");quizSlot.classList.remove("is-correct","is-wrong","has-result");const quizBurst=quizSlot.querySelector(".quiz-burst");if(quizBurst)quizBurst.remove();document.getElementById("articleQuizResult").textContent="";articleReader.hidden=false;renderFeedback();if(updateUrl!==false){history.pushState({articleId:id},"","#article/"+encodeURIComponent(id));}articleReader.scrollIntoView({behavior:"smooth"});return true;}function closeArticle(updateUrl){articleReader.hidden=true;currentArticleId=null;if(updateUrl!==false)history.pushState(null,"","#articles");document.getElementById("articles").scrollIntoView({behavior:"smooth"});}document.getElementById("backToArticles").addEventListener("click",function(){closeArticle(true);});document.getElementById("articleQuizForm").addEventListener("submit",function(event){event.preventDefault();const answer=document.querySelector('input[name="articleQuizAnswer"]:checked');const result=document.getElementById("articleQuizResult");const correct=!!answer&&answer.value===currentQuizAnswer,slot=document.getElementById("articleQuizAnswerArea");slot.classList.toggle("is-correct",correct);slot.classList.toggle("is-wrong",!!answer&&!correct);slot.classList.toggle("has-result",!correct);result.textContent=!answer?"Choose O or X.":correct?"Correct!":"Incorrect!";const oldBurst=slot.querySelector(".quiz-burst");if(oldBurst)oldBurst.remove();if(correct){const burst=document.createElement("span");burst.className="quiz-burst";burst.setAttribute("aria-hidden","true");burst.innerHTML="<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>";slot.appendChild(burst);}});document.getElementById("ratingForm").addEventListener("submit",function(event){event.preventDefault();if(!currentArticleId)return;const selected=document.querySelector('input[name="rating"]:checked');const message=document.getElementById("ratingMessage");if(!selected){message.textContent="Choose a star rating.";return;}const saved=getFeedback(currentArticleId);saved.rating=Number(selected.value);message.textContent=saveFeedback(currentArticleId,saved)?"Rating saved in this browser.":"This browser could not save the rating.";renderFeedback();});document.getElementById("commentForm").addEventListener("submit",function(event){event.preventDefault();if(!currentArticleId)return;const input=document.getElementById("commentText");const text=input.value.trim();if(!text){document.getElementById("commentMessage").textContent="Write a comment first.";input.focus();return;}const saved=getFeedback(currentArticleId);saved.comments.push({name:document.getElementById("commentName").value.trim()||"Reader",text:text,date:new Date().toISOString()});const message=document.getElementById("commentMessage");message.textContent=saveFeedback(currentArticleId,saved)?"Comment posted in this browser.":"This browser could not save the comment.";if(message.textContent.indexOf("posted")>=0){input.value="";renderFeedback();}});window.addEventListener("popstate",function(){const match=window.location.hash.match(/^#article\/(.+)$/);if(match)openArticle(decodeURIComponent(match[1]),false);else if(!articleReader.hidden)closeArticle(false);});window.FactMirror={addArticle:function(article){if(!article||!article.id||!article.title||!article.body)return false;const normalized={id:String(article.id),title:String(article.title),topic:topicNames[article.topic]?article.topic:null,category:article.category?String(article.category):"",date:article.date?String(article.date):"",body:Array.isArray(article.body)?article.body.map(String):[String(article.body)],images:Array.isArray(article.images)?article.images.map(image=>({src:String(image.src||""),alt:String(image.alt||""),caption:String(image.caption||""),after:Number(image.after)||0})):[],sources:Array.isArray(article.sources)?article.sources.map(String):[],quiz:article.quiz?{question:String(article.quiz.question||""),answer:article.quiz.answer==="O"?"O":"X"}:null};articles.set(normalized.id,normalized);updateArticleList();if(window.location.hash==="#article/"+encodeURIComponent(normalized.id)){openArticle(normalized.id,false);}return true;},openArticle:openArticle};window.FactMirror.addArticle({"id":"article-01","title":"Does applying SALMON DNA make your skin reborn? The Real Report Card of PDRN's 'Regeneration Cream'","category":"BEAUTY","body":["There is a word that has become indispensable in cosmetic advertisements these days. It is PDRN. When you see phrases like \"skin regeneration,\" \"damaged skin recovery,\" and \"elasticity restoration,\" it feels as if your skin could be reborn just by applying a single cream. Then, is PDRN really as remarkable an ingredient as its advertisements suggest?","To get straight to the point, PDRN is not an unfounded trendy ingredient.","A 2026 study experimented with applying a specific medium-length PDRN, 'PDRN-850K,' to the skin. The researchers confirmed that PDRN-related signals were transmitted to the living epidermal area and observed changes related to collagen and skin structure recovery in UV-damaged skin models.","The results of experiments conducted on humans are also interesting. Thirty-one Chinese women aged 35 to 55 were instructed to use 0.1% PDRN-850K eye cream on one side of their face and 0.1% retinol on the other for 28 days. The study found that the group using PDRN showed improvements in indicators such as crow’s feet, dermal thickness and density, and under-eye sagging, with some improvements reported being about twice as significant as those seen with retinol.","Then, is the claim of \"skin regeneration\" in advertisements also true?","You need to be careful from here on. The study found that using a single PDRN formulation with specific concentrations and molecular sizes for four weeks improved certain photoaging indicators. This does not mean that all PDRN creams or ampoules deliver deep into the skin in the same way or produce the same effect. The study subjects were also limited to 31 women within a specific age group.","In fact, a 2026 inspection by the Ministry of Food and Drug Safety of online advertisements for cosmetics containing popular ingredients such as PDRN found that 44 cases (70%) of the detected ads portrayed cosmetics as having drug-level efficacy or effects. There were also cases where general cosmetics were advertised as functional cosmetics or where consumers were misled beyond the scope of what cosmetics are.","The Ministry of Food and Drug Safety has previously detected improper advertising of cosmetics using terms such as \"skin regeneration\" and \"inflammation relief.\"","In the end, the true nature of PDRNs is a bit more complex than it appears in the advertisements.","The statement that \"PDRN has no effect\" is also far from the truth.","\"PDRN is effective\" can be true to some extent. However, the claim that \"skin regenerates simply by containing PDRN\" also exceeds the scope of what current research has proven.","Next time you see an ad for 'skin regeneration PDRN,' ask a follow-up question rather than just checking the ingredient name. Which PDRN was used, how much was added, and are there any results from testing the finished product on people?","The existence of research on ingredients and that the advertising claims of the product I am seeing are proven are not the same thing."],"topic":"cosmetics","images":[{"src":"assets/articles/pdrn-mechanism.png","alt":"Diagram of PDRN signaling and fibroblast activity","caption":"Source: LongevityPlan.ai, The Collagen Comeback","after":3},{"src":"assets/articles/pdrn-eye-cream.png","alt":"PDRN skincare product shown beside a serum dropper","caption":"Photo by Polina, Pexels","after":4}],"sources":["Topical medium-length PDRN enhances dermal extracellular matrix repair in photodamaged skin via PI3K–Akt/TGF-β–regulated pathways | PLOS One"],"quiz":{"question":"O/X: The study proves that every PDRN cream produces the same effects.","answer":"X"}});window.FACT_MIRROR_ARTICLES.forEach(article=>window.FactMirror.addArticle(article));document.documentElement.classList.add("js");const revealTargets=document.querySelectorAll("[data-reveal]");if("IntersectionObserver"in window){const revealObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});},{threshold:0.05});revealTargets.forEach(function(target){revealObserver.observe(target);});}else{revealTargets.forEach(function(target){target.classList.add("is-visible");});}renderQuestion();if(window.location.hash==="#quiz"||window.location.hash==="#quizPanel"||window.location.hash==="#articles"){window.scrollTo(0,0);}
+  </script>
+</body>
+</html>
